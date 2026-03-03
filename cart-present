@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homenagem - Mês das Mulheres</title>
+
+  <!-- Correção: Links das bibliotecas completos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com" />
+  <script src="https://cdn.jsdelivr.net"></script>
+
+  <style>
+    :root {
+      --bg: #ff4d6d;
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --text: #ffffff;
+      --accent: #ffb3c1;
+      --accent-dark: #c9184a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-image: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+    }
+
+    .card {
+      width: 90%;
+      max-width: 380px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+      padding-bottom: 25px;
+    }
+
+    .header-img {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .content { padding: 20px; }
+
+    .quote-box {
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.2);
+      border: none; color: white;
+      padding: 8px 15px; border-radius: 20px;
+      cursor: pointer; font-size: 0.8rem;
+      margin: 0 5px 15px 5px;
+      transition: background 0.3s;
+    }
+    .btn-small:hover { background: rgba(255, 255, 255, 0.3); }
+
+    textarea {
+      width: 100%; border-radius: 10px; padding: 10px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white; margin-bottom: 15px; resize: none;
+      outline: none;
+    }
+    textarea::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+    .share-buttons { 
+      display: flex; 
+      justify-content: center; 
+      gap: 40px; 
+      margin: 20px 0; 
+    }
+    
+    .share-button {
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 2rem;
+      transition: transform 0.2s, opacity 0.2s;
+      background: none;
+      border: none;
+    }
+    
+    .share-button:hover {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+
+    .btn-celebrate {
+      background: #ffffff;
+      border: none; color: var(--accent-dark);
+      padding: 15px; border-radius: 30px;
+      font-weight: bold; cursor: pointer;
+      width: 80%; font-size: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-transform: uppercase;
+      transition: transform 0.2s;
+    }
+    .btn-celebrate:active { transform: scale(0.95); }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <header class="header-img">Homenagem 🌸</header>
+    
+    <section class="content">
+      <div class="quote-box">
+        <p id="quoteText">"A força de uma mulher transforma o mundo."</p>
+      </div>
+
+      <button class="btn-small" id="btnNewQuote">Nova Frase</button>
+      <button class="btn-small" id="btnCopy">Copiar</button>
+
+      <textarea id="customMsg" rows="2" placeholder="Escreva sua mensagem personalizada..."></textarea>
+      
+      <div class="share-buttons">
+        <button class="share-button" id="btnWhats" title="Compartilhar no WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="share-button" id="btnPrint" title="Imprimir">
+          <i class="fas fa-print"></i>
+        </button>
+      </div>
+
+      <button class="btn-celebrate" id="btnCelebrate">Comemorar! ✨</button>
+    </section>
+  </main>
+
+  <script>
+    const quotes = [
+      '"A força de uma mulher transforma o mundo."',
+      '"Onde há uma mulher, há magia e revolução."',
+      '"Mulheres inspiram, lideram e transformam."',
+      '"Juntas somos mais fortes."',
+      '"Lugar de mulher é onde ela quiser."',
+      '"Sua existência é um ato de coragem e beleza."'
+    ];
+
+    const quoteText = document.getElementById('quoteText');
+    const customMsg = document.getElementById('customMsg');
+
+    // Trocar frase
+    document.getElementById('btnNewQuote').addEventListener('click', () => {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      quoteText.innerText = quotes[randomIndex];
+    });
+
+    // Copiar texto
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      navigator.clipboard.writeText(quoteText.innerText).then(() => {
+        alert("Frase copiada para a área de transferência!");
+      });
+    });
+
+    // WhatsApp - Correção da URL
+    document.getElementById('btnWhats').addEventListener('click', () => {
+      const text = encodeURIComponent(quoteText.innerText);
+      window.open(`https://api.whatsapp.com{text}`, '_blank');
+    });
+
+    // Imprimir
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Comemorar (Confetes e Personalização)
+    document.getElementById('btnCelebrate').addEventListener('click', () => {
+      if (customMsg.value.trim() !== "") {
+        quoteText.innerText = `"${customMsg.value}"`;
+        customMsg.value = ""; // Limpa após aplicar
+      }
+      
+      confetti({ particleCount: 150, spread: 70, origin: { x: 0.1, y: 0.7 }, colors: ['#ffffff', '#ffb3c1'] });
+      confetti({ particleCount: 150, spread: 70, origin: { x: 0.9, y: 0.7 }, colors: ['#ffffff', '#ffb3c1'] });
+    });
+  </script>
+</body>
+</html>
